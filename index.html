@@ -858,7 +858,7 @@ body.kb .ios .bk-bar { position: static; margin-bottom: 0; }
 @media (max-height: 640px) { #p-mala.full #mala-cv { height: min(110px, 17vh); } }
 /* words held in view at the start of a sitting */
 .gd { left: 0; right: 0; margin-inline: auto; width: fit-content; max-width: min(480px, calc(100% - 32px)); box-sizing: border-box; padding: 14px 20px 16px; border-radius: 26px; background: var(--pane); -webkit-backdrop-filter: var(--pane-filter); backdrop-filter: var(--pane-filter); box-shadow: var(--veil-rim), 0 14px 40px rgba(0, 0, 0, .18); text-shadow: none; animation: none; }
-.gd-x:empty { display: none; } .gd:has(.gd-x:empty) { padding: 10px 18px; border-radius: 999px; }
+.gd.over { visibility: hidden; transition: opacity 1.5s ease, visibility 0s 1.5s; } .gd-x:empty { display: none; } .gd:has(.gd-x:empty) { padding: 10px 18px; border-radius: 999px; }
 /* cards that speak: Rinpoche, Koili and the close of a sitting */
 .sitdone, .guru { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .sd-card { box-sizing: border-box; max-height: 100%; overflow: auto; scrollbar-width: none; padding: 26px 24px 22px; border-radius: 36px; } .sd-card::-webkit-scrollbar { display: none; }
@@ -2644,7 +2644,7 @@ var rigShod = null, rigBare = null, catBody = null, catT = 0, catRig = null, cat
   }
   function thoughtShow(q) {                                          /* his words stay in view while you settle, then fade */
     $("gd-k").textContent = "Words of Rinpoche"; $("gd-x").textContent = q; $("gd").classList.remove("over"); $("gd").hidden = false;
-    clearTimeout(thoughtT); thoughtT = setTimeout(function () { if (!gd) $("gd").classList.add("over"); }, 32000);
+    clearTimeout(thoughtT); thoughtT = setTimeout(function () { if (!gd) $("gd").classList.add("over"); }, 8500);   /* gone ten seconds after it appears */
   }
   var thoughtT = 0;
   function gdEnd() { if (gd && gd.el) { try { gd.el.pause(); gd.el.onended = null; } catch (e) {} } gd = null; $("gd").hidden = true; }
